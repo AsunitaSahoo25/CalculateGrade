@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-image: linear-gradient(red);
+        }
+         .Heading {
+            background-color: #f2f2f2;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+         .CalculateMarks {
+            background-color: #e6e6e6;
+            padding: 20px;
+            border-radius: 5px;
+        }
+         label {
+            margin: 10px 0;
+        }
+         input[type="number"] {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            width: 200px;
+        }
+         input[type="button"] {
+            padding: 10px 20px;
+            background-color: #4CAF50;      
+    </style>
+</head>
+<body>
+    <section>
+        <div ALIGN="center" class="Heading">
+            <header>
+                <h1>Calculate Grade</h1>
+                <p>Enter your marks to calculate the total and percentage.</p>
+            </header>
+        </div>
+    </section>
+
+    <section>
+        <div ALIGN="center" class="CalculateMarks">
+            <form>
+                    <label for="Name">Student Name</label>
+                    <label for="marks">Marks</label>
+                    <input type="number" id="marks" name="marks">
+                    <br><br>
+                    <input type="button" value="Calculate" onclick="calculateGrade()">
+                </form>
+                <p id="result"></p>
+                <script>
+                    function calculateGrade() {
+                        if (document.getElementById("marks").value == "") {
+                            alert("Please enter your marks.");
+                        } else if (document.getElementById("marks").value > 100) {
+                            alert("Marks cannot be greater than 100.");
+                        } else if (document.getElementById("marks").value < 0) {
+                            alert("Marks cannot be less than 0.");
+                        } else if (document.getElementById("marks").value >= 90) {
+                            document.getElementById("result").innerHTML = "Grade: A";
+                        } else if (document.getElementById("marks").value >= 75) {
+                            document.getElementById("result").innerHTML = "Grade: B";
+                        } else if (document.getElementById("marks").value >= 50) {
+                            document.getElementById("result").innerHTML = "Grade: C";
+                        } else {
+                            document.getElementById("result").innerHTML = "Grade: F";
+                        }
+                    }
+                </script>
+        </div>
+    </section>
+</body>
+</html>
